@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f9ff">
+  <meta name="description" content="E-Portfolio ครูผู้สอนด้านเทคโนโลยีและการเขียนโปรแกรม รวบรวมประวัติ ผลงาน และกิจกรรม">
+  <title>E-Portfolio | ครูเทคโนโลยี</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #1769e0;
+      --blue-dark: #123d78;
+      --blue-soft: #eaf3ff;
+      --ink: #172b4d;
+      --muted: #64748b;
+      --white: #fff;
+      --line: #e6edf6;
+      --shadow: 0 18px 50px rgba(27, 73, 132, .10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { margin: 0; color: var(--ink); background: #fff; font-family: "Prompt", sans-serif; line-height: 1.75; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); border-bottom: 1px solid rgba(230,237,246,.85); backdrop-filter: blur(14px); }
+    .navbar { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.08rem; font-weight: 600; white-space: nowrap; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; color: white; border-radius: 12px; background: linear-gradient(135deg, #3688ff, #1455bd); font-size: 1.05rem; }
+    .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; padding: 0; margin: 0; }
+    .nav-links a { color: #52647e; font-size: .92rem; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+    .menu-toggle { display: none; border: 0; border-radius: 10px; padding: 8px 11px; background: var(--blue-soft); color: var(--blue-dark); cursor: pointer; }
+    .hero { overflow: hidden; position: relative; padding: 86px 0 82px; background: radial-gradient(ellipse at 82% 32%, #dcecff 0, transparent 34%), linear-gradient(135deg, #f8fbff, #edf5ff); }
+    .hero::after { content: ""; position: absolute; width: 270px; height: 270px; right: -120px; bottom: -180px; border: 1px solid #c8defb; border-radius: 50%; box-shadow: 0 0 0 35px rgba(200,222,251,.24), 0 0 0 70px rgba(200,222,251,.14); }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 60px; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; padding: 6px 13px; border: 1px solid #d5e6ff; border-radius: 99px; color: #2764ad; background: rgba(255,255,255,.75); font-size: .85rem; }
+    .eyebrow span { width: 8px; height: 8px; border-radius: 50%; background: #28b884; }
+    h1 { margin: 20px 0 14px; color: var(--blue-dark); font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.22; letter-spacing: -.04em; }
+    h1 em { color: var(--blue); font-style: normal; }
+    .hero-copy { max-width: 650px; color: #5b6d84; font-size: 1.05rem; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 48px; padding: 11px 20px; border: 1px solid transparent; border-radius: 12px; font-weight: 500; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #fff; background: var(--blue); box-shadow: 0 8px 20px rgba(23,105,224,.22); }
+    .btn-primary:hover { background: #0f58c4; box-shadow: 0 12px 26px rgba(23,105,224,.28); }
+    .btn-outline { color: var(--blue-dark); border-color: #cbdcf1; background: #fff; }
+    .profile-card { position: relative; justify-self: center; width: min(100%, 310px); padding: 27px; border: 1px solid rgba(255,255,255,.9); border-radius: 28px; background: rgba(255,255,255,.78); box-shadow: var(--shadow); text-align: center; }
+    .avatar { width: 142px; height: 142px; display: grid; place-items: center; margin: 0 auto 17px; border-radius: 50%; color: #2265ba; background: linear-gradient(145deg, #dcecff, #f5f9ff); border: 7px solid #fff; box-shadow: 0 8px 26px rgba(41,104,181,.14); font-size: 3.5rem; }
+    .profile-card strong { display: block; color: var(--blue-dark); font-size: 1.14rem; font-weight: 600; }
+    .profile-card small { color: var(--muted); }
+    .profile-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .tag { padding: 4px 10px; border-radius: 99px; color: #32649d; background: #edf5ff; font-size: .77rem; }
+    section { padding: 82px 0; }
+    .section-heading { max-width: 670px; margin: 0 auto 38px; text-align: center; }
+    .section-kicker { color: var(--blue); font-size: .88rem; font-weight: 600; }
+    h2 { margin: 6px 0 10px; color: var(--blue-dark); font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.35; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
+    .panel { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: 0 9px 28px rgba(34,66,108,.045); }
+    .panel h3 { margin: 0 0 10px; color: var(--blue-dark); font-size: 1.13rem; }
+    .panel p { margin: 0; color: #65758b; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .skill { padding: 7px 12px; border: 1px solid #deebfb; border-radius: 10px; color: #315d91; background: #f5f9ff; font-size: .87rem; }
+    .works { background: #f8fbff; }
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .work-card { display: flex; flex-direction: column; min-height: 100%; padding: 23px; border: 1px solid var(--line); border-radius: 19px; background: #fff; box-shadow: 0 8px 25px rgba(33,69,117,.045); transition: transform .22s, box-shadow .22s; }
+    .work-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .work-icon { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 14px; color: var(--blue); background: var(--blue-soft); font-size: 1.35rem; }
+    .work-card h3 { margin: 0 0 8px; color: var(--blue-dark); font-size: 1.07rem; }
+    .work-card p { margin: 0 0 19px; color: var(--muted); font-size: .91rem; }
+    .text-link { display: inline-flex; gap: 7px; align-items: center; margin-top: auto; color: var(--blue); font-size: .9rem; font-weight: 500; }
+    .activities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .activity { display: flex; gap: 15px; padding: 21px; border: 1px solid var(--line); border-radius: 17px; background: white; }
+    .activity-icon { flex: 0 0 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--blue); background: var(--blue-soft); }
+    .activity h3 { margin: 0 0 5px; color: var(--blue-dark); font-size: 1rem; }
+    .activity p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .contact { padding: 62px 0; color: white; background: linear-gradient(120deg, #154b91, #1769d3); }
+    .contact-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .contact h2 { margin: 0 0 6px; color: white; font-size: 1.8rem; }
+    .contact p { margin: 0; color: #d7e8ff; }
+    .contact .btn { flex: 0 0 auto; color: var(--blue-dark); background: white; }
+    footer { padding: 20px 0; color: #718198; background: #f8fbff; font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 14px; align-items: center; }
+    .footer-inner p { margin: 0; }
+    .to-top { color: var(--blue); }
+    :focus-visible { outline: 3px solid #82b6ff; outline-offset: 3px; }
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr .75fr; gap: 24px; }
+      .card-grid, .activities-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 18px; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(100% - 32px, 520px); }
+      .navbar { min-height: 64px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 12px 20px 18px; border-bottom: 1px solid var(--line); background: white; box-shadow: 0 12px 18px rgba(20,50,90,.07); }
+      .nav-links.open { display: grid; gap: 0; }
+      .nav-links a { display: block; padding: 10px 4px; }
+      .hero { padding: 55px 0 52px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-copy { margin-left: auto; margin-right: auto; }
+      .button-row { justify-content: center; }
+      .profile-card { width: min(100%, 280px); padding: 20px; }
+      .avatar { width: 115px; height: 115px; font-size: 2.9rem; }
+      section { padding: 60px 0; }
+      .about-grid, .card-grid, .activities-grid { grid-template-columns: 1fr; }
+      .section-heading { margin-bottom: 28px; }
+      .contact-inner { flex-direction: column; align-items: flex-start; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="navbar container" aria-label="เมนูหลัก">
+      <a class="brand" href="#home" aria-label="กลับไปหน้าแรก"><span class="brand-mark">&lt;/&gt;</span><span>E-Portfolio</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">หน้าแรก</a></li>
+        <li><a href="#about">แนะนำตัว</a></li>
+        <li><a href="#works">ผลงาน</a></li>
+        <li><a href="#activities">กิจกรรม</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span></span>เรียนรู้ · สร้างสรรค์ · แบ่งปัน</span>
+          <h1>สวัสดีค่ะ<br>ฉันคือ <em>ครูผู้สอนเทคโนโลยี</em></h1>
+          <p class="hero-copy">ยินดีต้อนรับสู่ E-Portfolio พื้นที่รวบรวมแนวคิดการสอน ผลงานด้านเทคโนโลยี และกิจกรรมการเรียนรู้ที่ช่วยให้ผู้เรียนสนุกกับการลงมือทำ</p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="#works">ดูผลงาน <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="https://github.com/kamonlakin/Portfolio.ain" target="_blank" rel="noopener noreferrer">ดู GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="profile-card" aria-label="ข้อมูลแนะนำตัว">
+          <div class="avatar" aria-hidden="true">👩🏻‍💻</div>
+          <strong>ครูผู้สอนด้านเทคโนโลยี</strong>
+          <small>ตัวอย่าง E-Portfolio</small>
+          <div class="profile-tags"><span class="tag">การเขียนโปรแกรม</span><span class="tag">สื่อดิจิทัล</span><span class="tag">STEM</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">ABOUT ME</span><h2>แนะนำตัว</h2><p>มุ่งสร้างห้องเรียนที่เปิดโอกาสให้ทุกคนได้คิด ทดลอง และเรียนรู้จากการลงมือทำ</p></div>
+        <div class="about-grid">
+          <article class="panel"><h3>แนวคิดการสอน</h3><p>ออกแบบการเรียนรู้ให้เทคโนโลยีเข้าใจง่าย เชื่อมโยงกับชีวิตจริง และส่งเสริมให้ผู้เรียนพัฒนาทักษะการคิดแก้ปัญหาอย่างสร้างสรรค์ เนื้อหาส่วนนี้เป็นตัวอย่าง สามารถแก้ไขให้ตรงกับประสบการณ์จริงได้</p></article>
+          <article class="panel"><h3>หัวข้อที่สนใจ</h3><p>ตัวอย่างทักษะและหัวข้อที่สามารถปรับให้ตรงกับการสอนของคุณ</p><div class="skill-list"><span class="skill">พื้นฐานการเขียนโปรแกรม</span><span class="skill">การคิดเชิงคำนวณ</span><span class="skill">เว็บและสื่อดิจิทัล</span><span class="skill">หุ่นยนต์เพื่อการศึกษา</span><span class="skill">การเรียนรู้แบบโครงงาน</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="works" id="works">
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">SELECTED WORKS</span><h2>ผลงาน</h2><p>ตัวอย่างการ์ดผลงาน ปรับชื่อ คำอธิบาย และลิงก์ให้เป็นผลงานจริงของคุณได้</p></div>
+        <div class="card-grid">
+          <article class="work-card"><div class="work-icon" aria-hidden="true">🧩</div><h3>สื่อการเรียนรู้การเขียนโปรแกรม</h3><p>ตัวอย่างสื่อหรือบทเรียนแบบโต้ตอบ เพื่อช่วยให้ผู้เรียนเข้าใจแนวคิดการเขียนโปรแกรมทีละขั้น</p><a class="text-link" href="https://github.com/topics/education" target="_blank" rel="noopener noreferrer">ดูตัวอย่างบน GitHub <span aria-hidden="true">↗</span></a></article>
+          <article class="work-card"><div class="work-icon" aria-hidden="true">🌐</div><h3>เว็บไซต์แนะนำรายวิชา</h3><p>ตัวอย่างเว็บไซต์รวบรวมเนื้อหา แบบฝึกหัด และแหล่งเรียนรู้สำหรับผู้เรียนในรายวิชาเทคโนโลยี</p><a class="text-link" href="https://github.com/topics/html" target="_blank" rel="noopener noreferrer">ดูตัวอย่างบน GitHub <span aria-hidden="true">↗</span></a></article>
+          <article class="work-card"><div class="work-icon" aria-hidden="true">🤖</div><h3>โครงงาน STEM สำหรับห้องเรียน</h3><p>ตัวอย่างกิจกรรมโครงงานที่ชวนผู้เรียนออกแบบ ทดลอง และนำเสนอวิธีแก้ปัญหาอย่างเป็นระบบ</p><a class="text-link" href="https://github.com/topics/stem" target="_blank" rel="noopener noreferrer">ดูตัวอย่างบน GitHub <span aria-hidden="true">↗</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="activities">
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">ACTIVITIES</span><h2>กิจกรรม</h2><p>พื้นที่สำหรับบันทึกกิจกรรมการเรียนรู้ การอบรม และการแบ่งปันความรู้</p></div>
+        <div class="activities-grid">
+          <article class="activity"><div class="activity-icon" aria-hidden="true">💡</div><div><h3>กิจกรรม Coding ในชั้นเรียน</h3><p>ตัวอย่างกิจกรรมฝึกคิดเป็นขั้นตอนและสร้างชิ้นงานอย่างง่าย</p></div></article>
+          <article class="activity"><div class="activity-icon" aria-hidden="true">🎓</div><div><h3>อบรมและพัฒนาทักษะ</h3><p>เพิ่มพูนความรู้ด้านเทคโนโลยีและแนวทางการจัดการเรียนรู้</p></div></article>
+          <article class="activity"><div class="activity-icon" aria-hidden="true">🤝</div><div><h3>แบ่งปันสื่อการสอน</h3><p>แลกเปลี่ยนไอเดียและแหล่งเรียนรู้กับชุมชนครู</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-inner"><div><h2>ติดต่อและแลกเปลี่ยนเรียนรู้</h2><p>เพิ่มช่องทางติดต่อสาธารณะที่คุณสะดวก เช่น GitHub หรือเว็บไซต์ผลงาน</p></div><a class="btn" href="https://github.com/kamonlakin/Portfolio.ain" target="_blank" rel="noopener noreferrer">เยี่ยมชม GitHub <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><p>© <span id="year"></span> E-Portfolio ครูผู้สอนด้านเทคโนโลยี · ข้อมูลตัวอย่าง</p><a class="to-top" href="#home">กลับขึ้นด้านบน ↑</a></div></footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'ปิดเมนู' : 'เปิดเมนู');
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'เปิดเมนู');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
